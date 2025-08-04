@@ -1,0 +1,189 @@
+service: bookstore-backend
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-southeast-1
+  stage: dev
+
+  environment:
+    DATABASE_URL: ${env:DATABASE_URL}
+    JWT_SECRET: ${env:JWT_SECRET}
+
+  httpApi:
+    cors:
+      allowedOrigins:
+        - "*"
+      allowedHeaders:
+        - Content-Type
+        - Authorization
+      allowedMethods:
+        - GET
+        - POST
+        - PUT
+        - DELETE
+        - OPTIONS
+      allowCredentials: false
+
+functions:
+  # 📚 Book Endpoints
+  getBooks:
+    handler: src/functions/books/getBooks.handler
+    events:
+      - httpApi:
+          path: /books
+          method: get
+
+  getBook:
+    handler: src/functions/books/getBook.handler
+    events:
+      - httpApi:
+          path: /books/{id}
+          method: get
+
+  createBook:
+    handler: src/functions/books/createBook.handler
+    events:
+      - httpApi:
+          path: /books
+          method: post
+
+  updateBook:
+    handler: src/functions/books/updateBook.handler
+    events:
+      - httpApi:
+          path: /books/{id}
+          method: put
+
+  deleteBook:
+    handler: src/functions/books/deleteBook.handler
+    events:
+      - httpApi:
+          path: /books/{id}
+          method: delete
+
+  # 🏷️ Category Endpoints
+  getCategories:
+    handler: src/functions/categories/getCategories.handler
+    events:
+      - httpApi:
+          path: /categories
+          method: get
+
+  getCategory:
+    handler: src/functions/categories/getCategory.handler
+    events:
+      - httpApi:
+          path: /categories/{id}
+          method: get
+
+  createCategory:
+    handler: src/functions/categories/createCategory.handler
+    events:
+      - httpApi:
+          path: /categories
+          method: post
+
+  updateCategory:
+    handler: src/functions/categories/updateCategory.handler
+    events:
+      - httpApi:
+          path: /categories/{id}
+          method: put
+
+  deleteCategory:
+    handler: src/functions/categories/deleteCategory.handler
+    events:
+      - httpApi:
+          path: /categories/{id}
+          method: delete
+
+  # 👤 User Endpoints
+  getUsers:
+    handler: src/functions/users/getUsers.handler
+    events:
+      - httpApi:
+          path: /users
+          method: get
+
+  getUser:
+    handler: src/functions/users/getUser.handler
+    events:
+      - httpApi:
+          path: /users/{id}
+          method: get
+
+  createUser:
+    handler: src/functions/users/createUser.handler
+    events:
+      - httpApi:
+          path: /users
+          method: post
+
+  updateUser:
+    handler: src/functions/users/updateUser.handler
+    events:
+      - httpApi:
+          path: /users/{id}
+          method: put
+
+  deleteUser:
+    handler: src/functions/users/deleteUser.handler
+    events:
+      - httpApi:
+          path: /users/{id}
+          method: delete
+
+  # 🔐 Auth Endpoints
+  login:
+    handler: src/functions/auth/login.handler
+    events:
+      - httpApi:
+          path: /auth/login
+          method: post
+
+  # 🛒 Order Endpoints
+  getOrders:
+    handler: src/functions/orders/getOrders.handler
+    events:
+      - httpApi:
+          path: /orders
+          method: get
+
+  getOrder:
+    handler: src/functions/orders/getOrder.handler
+    events:
+      - httpApi:
+          path: /orders/{id}
+          method: get
+
+  createOrder:
+    handler: src/functions/orders/createOrder.handler
+    events:
+      - httpApi:
+          path: /orders
+          method: post
+
+  updateOrder:
+    handler: src/functions/orders/updateOrder.handler
+    events:
+      - httpApi:
+          path: /orders/{id}
+          method: put
+
+  deleteOrder:
+    handler: src/functions/orders/deleteOrder.handler
+    events:
+      - httpApi:
+          path: /orders/{id}
+          method: delete
+
+plugins:
+  - serverless-offline
+
+custom:
+  serverless-offline:
+    httpPort: 4000
+
+package:
+  individually: true
